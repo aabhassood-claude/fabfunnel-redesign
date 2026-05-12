@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>FabFunnel — Blog Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0F0A;
+    --ink-2:#3A4239;
+    --ink-3:#6E766C;
+    --line:#D6DAD2;
+    --line-2:#E8EBE3;
+    --paper:#FAFBF7;
+    --paper-2:#F2F4ED;
+    --white:#FFFFFF;
+    --lime:#C6FF3D;
+    --lime-soft:#EEFFC7;
+    --green:#0E3B23;
+    --green-2:#16553A;
+    --annot:#E84A2F; /* annotation red — wireframe convention */
+    --annot-soft:#FFE9E4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#E6E8E1;color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-width:1440px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+  /* ---------- TOPBAR (wireframe app chrome) ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;gap:18px;
+    padding:10px 22px;
+    background:#0A0F0A;color:#E6E8E1;
+    border-bottom:1px solid #1c2520;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .topbar .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(198,255,61,.15)}
+  .topbar .title{color:#fff;font-weight:600}
+  .topbar .meta{color:#7d8a7a}
+  .topbar .spacer{flex:1}
+  .tabs{display:flex;gap:0;border:1px solid #25302a;border-radius:999px;overflow:hidden}
+  .tabs button{padding:7px 14px;color:#A8B3A4;background:transparent;font-family:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .tabs button.is-active{background:var(--lime);color:#0A0F0A;font-weight:600}
+  .tabs button:hover:not(.is-active){color:#fff}
+  .toggle{display:flex;align-items:center;gap:8px;color:#A8B3A4}
+  .toggle input{accent-color:var(--lime)}
+
+  /* ---------- SCREEN FRAME ---------- */
+  .stage{padding:32px 28px 60px}
+  .screen{
+    position:relative;
+    margin:0 auto;
+    width:1440px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    box-shadow:0 24px 60px -30px rgba(10,30,15,.18);
+    overflow:hidden;
+  }
+  .screen + .screen{margin-top:48px}
+  .screen-label{
+    position:absolute;top:-26px;left:0;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .screen-label b{color:var(--ink);font-weight:600}
+
+  .hidden{display:none !important}
+
+  /* ---------- SITE NAV (wireframe) ---------- */
+  .nav{
+    display:flex;align-items:center;gap:32px;
+    padding:18px 40px;border-bottom:1px solid var(--line-2);
+    background:var(--white);
+  }
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.02em}
+  .logo-mark{width:24px;height:24px;border-radius:4px;background:var(--green);position:relative}
+  .logo-mark::after{content:"";position:absolute;inset:6px;background:var(--lime);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .logo b{color:var(--green)}
+  .logo span{color:var(--lime);background:var(--green);padding:1px 4px;border-radius:3px;font-size:13px}
+  .nav-links{display:flex;gap:26px;font-size:13px;color:var(--ink-2);font-weight:500;letter-spacing:.02em}
+  .nav-links a:hover{color:var(--green)}
+  .nav-cta{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .nav-search{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;font-size:12px;color:var(--ink-3);width:220px
+  }
+  .nav-search svg{flex-shrink:0}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:6px;font-weight:600;font-size:13px;
+    background:var(--lime);color:var(--ink);
+    border:1px solid var(--ink);
+    box-shadow:2px 2px 0 var(--ink);
+  }
+  .btn.ghost{background:transparent;box-shadow:none}
+  .btn.dark{background:var(--green);color:var(--lime);border-color:var(--green)}
+  .btn.sm{padding:6px 12px;font-size:12px}
+  .btn .arr{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:var(--ink);color:var(--lime);border-radius:3px}
+  .btn.dark .arr{background:var(--lime);color:var(--green)}
+
+  /* ---------- BREADCRUMB ---------- */
+  .crumb{
+    padding:18px 40px 0;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    display:flex;gap:8px;align-items:center;
+  }
+  .crumb a:hover{color:var(--green)}
+  .crumb .sep{opacity:.4}
+  .crumb b{color:var(--ink)}
+
+  /* ---------- HERO STRIP ---------- */
+  .hero{
+    margin:24px 40px 0;
+    display:grid;grid-template-columns:1.45fr 1fr;gap:0;
+    border:1px solid var(--ink);
+    border-radius:8px;overflow:hidden;
+    background:var(--paper);
+    position:relative;
+  }
+  .hero-img{
+    position:relative;min-height:380px;
+    background:
+      repeating-linear-gradient(45deg, var(--paper-2) 0 12px, transparent 12px 24px),
+      var(--paper);
+    border-right:1px solid var(--ink);
+  }
+  .hero-img::before{
+    content:"";position:absolute;inset:18px;
+    border:1px dashed var(--ink-3);
+    background:
+      linear-gradient(135deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(45deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+    opacity:.5;
+  }
+  .hero-img .ph-label{
+    position:absolute;left:18px;bottom:18px;
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--white);border:1px solid var(--ink);padding:4px 8px;border-radius:3px;
+  }
+  .hero-body{padding:36px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:var(--white)}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border:1px solid var(--ink);border-radius:999px;
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--lime);color:var(--ink);font-weight:600;
+  }
+  .pill.green{background:var(--green);color:var(--lime);border-color:var(--green)}
+  .pill.ghost{background:transparent}
+  .eyebrow-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .eyebrow-row .meta{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+  h1.hero-title{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:46px;line-height:1.02;font-weight:600;letter-spacing:-.02em;
+    margin:18px 0 14px;
+    text-wrap:balance;
+  }
+  h1.hero-title em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--green);position:relative}
+  h1.hero-title em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:6px;height:10px;background:var(--lime);z-index:-1;opacity:.9}
+  .hero-excerpt{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:46ch}
+  .hero-foot{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .author-chip{display:flex;align-items:center;gap:10px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
+  .author-chip .nm{font-size:13px;font-weight:600;line-height:1.1}
+  .author-chip .role{font-size:11px;color:var(--ink-3);font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+
+  /* ---------- FILTER ROW ---------- */
+  .filter-row{
+    margin:28px 40px 0;
+    display:flex;align-items:center;gap:14px;
+    padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--white);
+  }
+  .filter-row .label{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+  .chip{
+    padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink-2);
+    background:var(--white);cursor:pointer;font-weight:500;
+  }
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip.is-active{background:var(--ink);color:var(--lime);border-color:var(--ink);font-weight:600}
+  .chip .count{margin-left:6px;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-3)}
+  .chip.is-active .count{color:var(--lime);opacity:.8}
+  .search{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 14px;border:1px solid var(--ink);border-radius:999px;
+    width:280px;
+    background:var(--white);
+  }
+  .search input{border:0;outline:0;background:none;flex:1;font:inherit;font-size:13px;color:var(--ink)}
+  .search input::placeholder{color:var(--ink-3)}
+  .search .kbd{font-family:"JetBrains Mono",monospace;font-size:10px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;color:var(--ink-3)}
+
+  /* ---------- MAIN GRID ---------- */
+  .grid-wrap{margin:28px 40px 0;display:grid;grid-template-columns:1fr 320px;gap:36px}
+  .post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    border:1px solid var(--line);border-radius:8px;background:var(--white);
+    display:flex;flex-direction:column;overflow:hidden;transition:transform .15s, box-shadow .15s;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 32px -18px rgba(10,30,15,.25);border-color:var(--ink)}
+  .card .thumb{
+    aspect-ratio:16/10;
+    background:
+      repeating-linear-gradient(45deg, var(--paper-2) 0 10px, transparent 10px 20px),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .card .thumb::before{
+    content:"";position:absolute;inset:14px;border:1px dashed var(--ink-3);opacity:.45;
+    background:
+      linear-gradient(135deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(45deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  }
+  .card .thumb .pill{position:absolute;top:12px;left:12px;font-size:9px;padding:3px 8px}
+  .card .thumb .ph-label{
+    position:absolute;right:12px;bottom:12px;
+    font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    background:var(--white);border:1px solid var(--line);padding:3px 6px;border-radius:3px;
+  }
+  .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{
+    font-size:18px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance;
+  }
+  .card .excerpt{font-size:13px;line-height:1.5;color:var(--ink-2);margin:0}
+  .card .meta-row{
+    display:flex;gap:10px;align-items:center;justify-content:space-between;
+    margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .card .meta-row .read{display:inline-flex;align-items:center;gap:4px;color:var(--ink)}
+
+  /* RAIL */
+  .rail{display:flex;flex-direction:column;gap:20px;position:sticky;top:60px;align-self:start}
+  .rail-card{border:1px solid var(--line);border-radius:8px;background:var(--white);padding:18px}
+  .rail-card h4{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .rail-card h4::before{content:"";width:6px;height:6px;background:var(--lime);border:1px solid var(--ink);transform:rotate(45deg)}
+  .recent{display:flex;flex-direction:column;gap:14px}
+  .recent .item{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .recent .item:last-child{border-bottom:0;padding-bottom:0}
+  .recent .thumb-sm{
+    width:64px;height:48px;border-radius:4px;
+    background:repeating-linear-gradient(45deg, var(--paper-2) 0 6px, transparent 6px 12px),var(--paper);
+    border:1px solid var(--line);position:relative;
+  }
+  .recent h5{margin:0;font-size:13px;line-height:1.25;font-weight:600;letter-spacing:-.005em;text-wrap:balance}
+  .recent .date{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+  .tag-cloud .chip{padding:5px 10px;font-size:11px}
+  .news-card{
+    background:var(--green);color:#E6F2EA;border-color:var(--green);
+    background-image:radial-gradient(circle at 90% 10%, rgba(198,255,61,.25), transparent 40%);
+  }
+  .news-card h4{color:var(--lime)}
+  .news-card h4::before{background:var(--lime);border-color:var(--lime)}
+  .news-card p{font-size:13px;line-height:1.5;margin:0 0 14px;color:#CFE0D5}
+  .news-card .field{display:flex;gap:0;border:1px solid var(--lime);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.04)}
+  .news-card .field input{flex:1;background:transparent;border:0;outline:0;padding:9px 12px;color:#fff;font:inherit;font-size:13px}
+  .news-card .field input::placeholder{color:rgba(230,242,234,.45)}
+  .news-card .field button{background:var(--lime);color:var(--green);font-weight:600;padding:9px 14px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .news-card .fine{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;color:rgba(230,242,234,.6);margin-top:10px;text-transform:uppercase}
+
+  /* PAGINATION */
+  .pagination{
+    margin:48px 40px 0;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding-bottom:8px;
+  }
+  .pagination .page{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink-2);
+    background:var(--white);cursor:pointer;
+  }
+  .pagination .page.is-active{background:var(--ink);color:var(--lime);border-color:var(--ink);font-weight:700}
+  .pagination .page:hover:not(.is-active){border-color:var(--ink);color:var(--ink)}
+  .pagination .label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:14px}
+  .pagination .label.right{margin:0 0 0 14px}
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    margin-top:80px;background:var(--ink);color:#D6DAD2;
+    padding:56px 40px 0;position:relative;overflow:hidden;
+  }
+  .footer-top{display:grid;grid-template-columns:1.2fr 2fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid #1f2520}
+  .footer .brand-block .logo b{color:#fff}
+  .footer .brand-block p{font-size:14px;line-height:1.55;color:#A8B3A4;margin:18px 0 22px;max-width:34ch}
+  .footer .socials{display:flex;gap:10px}
+  .soc{width:38px;height:38px;border-radius:8px;border:1px solid #2a312c;display:inline-flex;align-items:center;justify-content:center;color:#A8B3A4;background:transparent}
+  .soc:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+  .footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .footer-cols h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin:0 0 14px;font-family:"JetBrains Mono",monospace;font-weight:500}
+  .footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .footer-cols li a{font-size:13px;color:#C8CFC4}
+  .footer-cols li a:hover{color:#fff}
+  .footer-news{display:flex;flex-direction:column;gap:12px}
+  .footer-news h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin:0;font-family:"JetBrains Mono",monospace;font-weight:500}
+  .footer-news p{font-size:13px;color:#A8B3A4;line-height:1.5;margin:0}
+  .footer-news .field{display:flex;border:1px solid #2a312c;border-radius:8px;overflow:hidden;background:#0F1611}
+  .footer-news .field input{flex:1;background:transparent;border:0;outline:0;padding:11px 14px;color:#fff;font:inherit;font-size:13px}
+  .footer-news .field input::placeholder{color:#5b6660}
+  .footer-news .field button{background:var(--lime);color:var(--ink);font-weight:700;padding:0 16px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .footer-statement{
+    padding:64px 0 56px;
+    position:relative;
+  }
+  .footer-statement .tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:10px}
+  .footer-statement .tag::before{content:"";width:24px;height:1px;background:var(--lime)}
+  .footer-statement h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:500;letter-spacing:-.03em;
+    font-size:104px;line-height:.96;color:#fff;margin:18px 0 0;max-width:14ch;
+  }
+  .footer-statement h2 em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--lime);font-weight:400}
+  .footer-statement .cta-row{margin-top:30px;display:flex;gap:14px;align-items:center}
+  .footer-legal{
+    border-top:1px solid #1f2520;padding:18px 0;display:flex;justify-content:space-between;align-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6E766C;
+  }
+  .footer-legal .links{display:flex;gap:24px}
+  .footer-legal a:hover{color:#fff}
+
+  /* ---------- DETAIL SCREEN ---------- */
+  .post-wrap{display:grid;grid-template-columns:240px 1fr 240px;gap:48px;padding:0 40px;margin-top:28px}
+  .toc{position:sticky;top:60px;align-self:start;padding-top:8px}
+  .toc h5{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .toc h5::before{content:"";width:14px;height:1px;background:var(--ink)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+  .toc li a{display:flex;gap:10px;padding:8px 0 8px 14px;font-size:13px;color:var(--ink-3);line-height:1.35;border-left:2px solid transparent;margin-left:-1px;position:relative}
+  .toc li a .n{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-3)}
+  .toc li a:hover{color:var(--ink)}
+  .toc li.is-active a{color:var(--ink);font-weight:600;border-left-color:var(--lime)}
+  .toc li.is-active a .n{color:var(--green)}
+  .toc .read-progress{height:3px;background:var(--line-2);border-radius:2px;overflow:hidden;margin-bottom:14px;position:relative}
+  .toc .read-progress::after{content:"";position:absolute;inset:0;width:42%;background:var(--lime);border-right:1px solid var(--ink)}
+  .toc .read-progress-label{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+
+  .post-head{padding-top:8px}
+  .post-head h1{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.025em;
+    font-size:54px;line-height:1.02;margin:14px 0 22px;text-wrap:balance;
+  }
+  .post-head h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--green)}
+  .post-head h1 .hl{background:var(--lime);padding:0 6px;border:1px solid var(--ink);border-radius:3px;display:inline-block;line-height:1.05}
+  .post-meta{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+  .post-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+  .post-meta .share{display:flex;gap:8px;margin-left:auto}
+  .ic{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);background:var(--white)}
+  .ic:hover{border-color:var(--ink);color:var(--ink)}
+
+  .post-hero{
+    margin:24px 0 32px;aspect-ratio:16/7;
+    border:1px solid var(--ink);border-radius:8px;background:
+      repeating-linear-gradient(45deg, var(--paper-2) 0 14px, transparent 14px 28px),
+      var(--paper);
+    position:relative;overflow:hidden;
+  }
+  .post-hero::before{
+    content:"";position:absolute;inset:24px;border:1px dashed var(--ink-3);opacity:.5;
+    background:
+      linear-gradient(135deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(45deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  }
+  .post-hero .ph-label{
+    position:absolute;left:20px;bottom:20px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--white);border:1px solid var(--ink);padding:6px 10px;border-radius:4px;
+  }
+
+  .post-body{font-size:17px;line-height:1.65;color:var(--ink)}
+  .post-body p{margin:0 0 22px}
+  .post-body p .drop{
+    float:left;font-family:"Instrument Serif",serif;font-size:72px;line-height:.85;
+    color:var(--green);padding:6px 12px 0 0;
+  }
+  .post-body h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:42px 0 16px;scroll-margin-top:80px}
+  .post-body h2 .n{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;color:var(--ink-3);letter-spacing:.04em;margin-right:14px;vertical-align:middle}
+  .post-body h3{font-size:20px;line-height:1.25;font-weight:600;margin:28px 0 12px}
+  .post-body ul{padding-left:20px;margin:0 0 22px}
+  .post-body li{margin:0 0 8px}
+  .post-body li::marker{color:var(--green)}
+
+  .callout{
+    border:1px solid var(--ink);border-radius:8px;padding:22px 24px;
+    background:var(--lime-soft);
+    display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+    margin:28px 0;
+  }
+  .callout .badge{
+    background:var(--ink);color:var(--lime);width:42px;height:42px;border-radius:8px;
+    display:inline-flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:600;
+  }
+  .callout h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+  .callout p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin:28px 0}
+  .stat{padding:24px;border-right:1px solid var(--ink);background:var(--white)}
+  .stat:last-child{border-right:0}
+  .stat .n{font-family:"Space Grotesk",sans-serif;font-size:44px;font-weight:600;letter-spacing:-.03em;color:var(--green);line-height:1}
+  .stat .n em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--ink)}
+  .stat .lbl{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
+  .stat .desc{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.4}
+
+  .inline-img{
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:28px 0;background:var(--paper);
+  }
+  .inline-img .ph{
+    aspect-ratio:16/9;background:
+      repeating-linear-gradient(45deg, var(--paper-2) 0 10px, transparent 10px 20px),
+      var(--paper);
+    position:relative;border-bottom:1px solid var(--line);
+  }
+  .inline-img .ph::before{
+    content:"";position:absolute;inset:20px;border:1px dashed var(--ink-3);opacity:.45;
+    background:
+      linear-gradient(135deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(45deg, transparent calc(50% - .5px), var(--ink-3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  }
+  .inline-img .ph-label{position:absolute;left:16px;bottom:16px;background:var(--white);border:1px solid var(--ink);padding:4px 8px;border-radius:3px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .inline-img figcaption{padding:12px 16px;font-size:12px;color:var(--ink-3);font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+
+  .pullquote{
+    margin:36px 0;padding:30px 0 30px 28px;
+    border-left:4px solid var(--lime);
+    font-family:"Instrument Serif",serif;font-style:italic;
+    font-size:30px;line-height:1.2;color:var(--ink);letter-spacing:-.01em;
+  }
+  .pullquote cite{display:block;margin-top:14px;font-family:"JetBrains Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+
+  .inline-cta{
+    margin:36px 0;border:1px solid var(--ink);border-radius:10px;
+    background:var(--green);color:#E6F2EA;
+    padding:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .inline-cta::before{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, rgba(198,255,61,.25), transparent 60%)}
+  .inline-cta h4{margin:0 0 6px;font-size:24px;color:#fff;letter-spacing:-.01em}
+  .inline-cta h4 em{font-family:"Instrument Serif",serif;color:var(--lime);font-style:italic;font-weight:400}
+  .inline-cta p{margin:0;font-size:14px;color:#A8B3A4;max-width:46ch}
+  .inline-cta .btns{display:flex;gap:10px;position:relative;z-index:1}
+
+  .post-aside{padding-top:8px}
+  .post-aside .meta-card{border:1px solid var(--line);border-radius:8px;padding:16px;font-size:12px;color:var(--ink-3);font-family:"JetBrains Mono",monospace;letter-spacing:.04em;line-height:1.7;text-transform:uppercase}
+  .post-aside .meta-card b{color:var(--ink);font-weight:600;display:block;margin-top:2px;font-size:13px;letter-spacing:.02em;text-transform:none}
+  .post-aside .meta-card hr{border:0;border-top:1px dashed var(--line);margin:12px 0}
+  .post-aside .share-stack{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:16px}
+  .post-aside .share-stack .lbl{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 0}
+
+  .author-bio{
+    margin:48px 40px 0;border:1px solid var(--ink);border-radius:10px;background:var(--paper);
+    padding:28px;display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;
+  }
+  .author-bio .avatar-lg{width:96px;height:96px;border-radius:50%;background:var(--paper-2);border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3);position:relative}
+  .author-bio .avatar-lg::after{content:"PHOTO";position:absolute;bottom:-1px;left:50%;transform:translate(-50%,50%);background:var(--white);border:1px solid var(--ink);padding:2px 6px;border-radius:3px;font-size:9px}
+  .author-bio .tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .author-bio h3{margin:6px 0 4px;font-size:22px;letter-spacing:-.01em}
+  .author-bio p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.55;max-width:60ch}
+  .author-bio .links{display:flex;gap:8px;margin-top:12px}
+
+  .related{margin:64px 40px 0}
+  .related h3{font-size:24px;letter-spacing:-.015em;margin:0 0 4px;display:flex;align-items:baseline;gap:14px}
+  .related h3 .n{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+  .related .sub{color:var(--ink-3);font-size:14px;margin-bottom:22px}
+  .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+  .news-banner{
+    margin:64px 40px 0;border:1px solid var(--ink);border-radius:12px;
+    padding:48px 56px;background:var(--white);
+    display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .news-banner::after{content:"";position:absolute;left:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:var(--lime);opacity:.25}
+  .news-banner h3{font-size:38px;line-height:1.05;margin:6px 0 12px;letter-spacing:-.02em;max-width:14ch}
+  .news-banner h3 em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--green);font-weight:400}
+  .news-banner p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.55;max-width:50ch}
+  .news-banner .form{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+  .news-banner .field{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--white)}
+  .news-banner .field input{flex:1;border:0;outline:0;padding:14px 16px;font:inherit;font-size:14px;background:transparent}
+  .news-banner .field button{background:var(--ink);color:var(--lime);padding:0 22px;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .news-banner .fine{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+
+  /* ---------- ANNOTATIONS ---------- */
+  .annot{
+    position:absolute;z-index:5;display:flex;align-items:flex-start;gap:8px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.35;color:var(--annot);
+    pointer-events:none;max-width:220px;
+  }
+  .annot .num{
+    flex-shrink:0;width:22px;height:22px;border-radius:50%;
+    background:var(--annot);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;letter-spacing:0;
+    box-shadow:0 0 0 3px #fff,0 0 0 4px var(--annot);
+  }
+  .annot .txt{
+    background:#fff;border:1px solid var(--annot);padding:6px 10px;border-radius:4px;
+    color:var(--annot);letter-spacing:.02em;text-transform:none;
+    box-shadow:2px 2px 0 rgba(232,74,47,.18);
+  }
+  .annot.right .txt{order:-1}
+  .annot.right{flex-direction:row-reverse}
+  .annot-toggle{display:none}
+  body.no-annot .annot{display:none}
+
+  /* misc helpers */
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:10px;align-items:center}
+  .ph-svg{position:absolute;inset:24px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);opacity:.4}
+
+  /* tiny screen sizing label */
+  .size-tag{
+    position:absolute;top:14px;right:14px;
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    background:var(--paper);border:1px solid var(--line);padding:3px 8px;border-radius:3px;z-index:6;
+  }
+</style>
+</head>
+<body class="">
+
+<!-- ============== APP CHROME ============== -->
+<div class="topbar">
+  <div class="dot"></div>
+  <div class="title">FabFunnel · Blog Wireframes</div>
+  <div class="meta">v0.1 · mid-fi · light theme · 1440 desktop</div>
+  <div class="spacer"></div>
+  <label class="toggle"><input type="checkbox" id="annotToggle" checked> Annotations</label>
+  <div class="tabs" role="tablist">
+    <button class="is-active" data-screen="listing">01 · Listing</button>
+    <button data-screen="detail">02 · Detail</button>
+    <button data-screen="both">Both</button>
+  </div>
+</div>
+
+<div class="stage">
+
+<!-- ============================================================
+     SCREEN 1 — BLOG LISTING
+     ============================================================ -->
+<section class="screen" id="screen-listing" data-screen-label="01 Listing">
+  <div class="size-tag">Screen 01 · 1440 × auto</div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="logo" href="#"><span class="logo-mark"></span><b>FAB</b><span>FUNNEL</span></a>
+    <div class="nav-links">
+      <a>Platforms</a><a>Solutions</a><a>Features</a><a>Fab AI</a>
+      <a style="color:var(--green);font-weight:600;border-bottom:2px solid var(--lime);padding-bottom:2px">Resources</a>
+      <a>Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn">Book a demo <span class="arr">›</span></a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="crumb">
+    <a>Home</a><span class="sep">/</span><a>Resources</a><span class="sep">/</span><b>Blog</b>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero" style="position:relative">
+    <div class="hero-img">
+      <span class="ph-label">Featured image · 880×520</span>
+    </div>
+    <div class="hero-body">
+      <div>
+        <div class="eyebrow-row">
+          <span class="pill green">★ Featured</span>
+          <span class="pill ghost">Performance Marketing</span>
+          <span class="meta">8 min read · April 12, 2026</span>
+        </div>
+        <h1 class="hero-title">The 2026 playbook for scaling Meta spend past <em>seven figures</em> without burning creative.</h1>
+        <div class="hero-excerpt">Most accounts stall at the same threshold. The teams that break through stop treating creative as a deliverable and start treating it as a pipeline. Here is what the top 1% of media buyers actually do differently.</div>
+      </div>
+      <div class="hero-foot">
+        <div class="author-chip">
+          <div class="avatar">AV</div>
+          <div>
+            <div class="nm">Maya Okafor</div>
+            <div class="role">Head of Growth, FabFunnel</div>
+          </div>
+        </div>
+        <a class="btn dark">Read the playbook <span class="arr">›</span></a>
+      </div>
+    </div>
+    <!-- annotations -->
+    <div class="annot" style="top:-10px;right:24px">
+      <div class="num">1</div>
+      <div class="txt">Asymmetric hero. Image left, copy right. Single featured slot rotates weekly.</div>
+    </div>
+    <div class="annot right" style="bottom:-44px;left:40px">
+      <div class="num">2</div>
+      <div class="txt">Hover state: card border tightens to ink black, "Read" CTA shifts to lime fill.</div>
+    </div>
+  </div>
+
+  <!-- FILTERS + SEARCH -->
+  <div class="filter-row" style="position:relative">
+    <span class="label">Filter</span>
+    <div class="chips">
+      <button class="chip is-active">All <span class="count">42</span></button>
+      <button class="chip">Performance Marketing <span class="count">14</span></button>
+      <button class="chip">Creative <span class="count">9</span></button>
+      <button class="chip">AI <span class="count">8</span></button>
+      <button class="chip">Industry Insights <span class="count">6</span></button>
+      <button class="chip">Case Studies <span class="count">5</span></button>
+    </div>
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+      <input placeholder="Search the playbook" />
+      <span class="kbd">⌘ K</span>
+    </div>
+    <div class="annot right" style="top:-32px;left:88px">
+      <div class="num">3</div>
+      <div class="txt">Active filter: ink fill, lime label, sticky on scroll. Counts update on filter.</div>
+    </div>
+    <div class="annot" style="top:64px;right:24px">
+      <div class="num">4</div>
+      <div class="txt">Cmd+K opens command palette overlay for full search + filter combos.</div>
+    </div>
+  </div>
+
+  <!-- POST GRID + RAIL -->
+  <div class="grid-wrap">
+    <div class="post-grid">
+
+      <article class="card">
+        <div class="thumb">
+          <span class="pill">Performance</span>
+          <span class="ph-label">16:10 · thumbnail</span>
+        </div>
+        <div class="body">
+          <h3>Why your CPA spiked overnight and the one signal that called it three days early.</h3>
+          <p class="excerpt">A diagnostic walkthrough using FabFunnel's anomaly graph on a real Shopify brand.</p>
+          <div class="meta-row"><span>April 10 · 2026</span><span class="read">6 min ›</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <span class="pill" style="background:#fff">Creative</span>
+          <span class="ph-label">16:10 · thumbnail</span>
+        </div>
+        <div class="body">
+          <h3>Creative testing rates are a vanity metric. Here is what to measure instead.</h3>
+          <p class="excerpt">Most teams ship 40 creatives a week and learn nothing. Velocity without a learning loop is just noise.</p>
+          <div class="meta-row"><span>April 9 · 2026</span><span class="read">7 min ›</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <span class="pill">AI</span>
+          <span class="ph-label">16:10 · thumbnail</span>
+        </div>
+        <div class="body">
+          <h3>We let Fab AI run a $40k weekly budget for 30 days. The receipts.</h3>
+          <p class="excerpt">Full transparency on what the co pilot got right, what it got wrong, and where a human still ships better calls.</p>
+          <div class="meta-row"><span>April 7 · 2026</span><span class="read">11 min ›</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <span class="pill" style="background:#fff">Case Study</span>
+          <span class="ph-label">16:10 · thumbnail</span>
+        </div>
+        <div class="body">
+          <h3>How a DTC skincare brand cut their CAC by 38% in six weeks.</h3>
+          <p class="excerpt">Bulk launch, creative variants, automated kill rules. The exact setup, screenshot by screenshot.</p>
+          <div class="meta-row"><span>April 5 · 2026</span><span class="read">9 min ›</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <span class="pill">Industry</span>
+          <span class="ph-label">16:10 · thumbnail</span>
+        </div>
+        <div class="body">
+          <h3>iOS 19 is reshaping attribution. What media buyers should change this quarter.</h3>
+          <p class="excerpt">The signal loss is real but it is not the catastrophe everyone is selling you on. A practical reset.</p>
+          <div class="meta-row"><span>April 3 · 2026</span><span class="read">5 min ›</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <span class="pill" style="background:#fff">Performance</span>
+          <span class="ph-label">16:10 · thumbnail</span>
+        </div>
+        <div class="body">
+          <h3>TikTok Spark Ads at scale: the launch sequence that beats every default setting.</h3>
+          <p class="excerpt">Defaults are designed for the median advertiser. You are not them. Configure for your funnel.</p>
+          <div class="meta-row"><span>April 1 · 2026</span><span class="read">8 min ›</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- RAIL -->
+    <aside class="rail" style="position:relative">
+      <div class="rail-card">
+        <h4>Recent Posts</h4>
+        <div class="recent">
+          <div class="item">
+            <div class="thumb-sm"></div>
+            <div><h5>The 2026 playbook for scaling Meta past seven figures.</h5><div class="date">Apr 12 · 8 min</div></div>
+          </div>
+          <div class="item">
+            <div class="thumb-sm"></div>
+            <div><h5>Why your CPA spiked overnight.</h5><div class="date">Apr 10 · 6 min</div></div>
+          </div>
+          <div class="item">
+            <div class="thumb-sm"></div>
+            <div><h5>Creative testing rates are a vanity metric.</h5><div class="date">Apr 9 · 7 min</div></div>
+          </div>
+          <div class="item">
+            <div class="thumb-sm"></div>
+            <div><h5>We let Fab AI run a $40k weekly budget.</h5><div class="date">Apr 7 · 11 min</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-card">
+        <h4>Popular Tags</h4>
+        <div class="tag-cloud">
+          <button class="chip">Meta Ads</button>
+          <button class="chip">Bulk Launch</button>
+          <button class="chip">Creative Fatigue</button>
+          <button class="chip">A/B Testing</button>
+          <button class="chip">TikTok</button>
+          <button class="chip">Attribution</button>
+          <button class="chip">DTC</button>
+          <button class="chip">Fab AI</button>
+          <button class="chip">ROAS</button>
+        </div>
+      </div>
+
+      <div class="rail-card news-card">
+        <h4>The Funnel Memo</h4>
+        <p>Weekly tactics, teardowns, and one chart that changes how you think about spend. No fluff.</p>
+        <div class="field">
+          <input placeholder="you@brand.com">
+          <button>Subscribe</button>
+        </div>
+        <div class="fine">12,400 buyers · no spam · unsubscribe anytime</div>
+      </div>
+
+      <div class="annot" style="top:-32px;right:0">
+        <div class="num">5</div>
+        <div class="txt">Sticky rail. Stays pinned through grid scroll until footer.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="pagination">
+    <span class="label">Page 1 of 7</span>
+    <button class="page">‹</button>
+    <button class="page is-active">1</button>
+    <button class="page">2</button>
+    <button class="page">3</button>
+    <button class="page">…</button>
+    <button class="page">7</button>
+    <button class="page">›</button>
+    <span class="label right">42 posts</span>
+  </div>
+
+  <!-- ====== FOOTER (shared design) ====== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="brand-block">
+        <a class="logo" style="color:#fff"><span class="logo-mark"></span><b>FAB</b><span>FUNNEL</span></a>
+        <p>The AI performance layer for media buyers, ecom brands, and affiliates. Launch faster. Kill losers sooner. Scale what works.</p>
+        <div class="socials">
+          <a class="soc" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2 12l6 2 2 6 4-4 6 5 1.5-16.5Z"/></svg></a>
+          <a class="soc" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="9" r="1.5" fill="#0A0F0A"/><rect x="7" y="11" width="2" height="7" fill="#0A0F0A"/><path fill="#0A0F0A" d="M11 11h2v1c.5-.7 1.4-1.2 2.5-1.2 2 0 2.5 1.3 2.5 3.2V18h-2v-3.6c0-.9-.3-1.4-1.1-1.4-.9 0-1.4.6-1.4 1.4V18h-2.5z"/></svg></a>
+          <a class="soc" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+          <a class="soc" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="20" height="12" rx="3"/><path fill="#0A0F0A" d="M10 9.5v5l4.5-2.5z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h5>Product</h5>
+          <ul>
+            <li><a>Meta Ads Automation</a></li>
+            <li><a>TikTok Ads Automation</a></li>
+            <li><a>NewsBreak</a></li>
+            <li><a>Bulk Launch</a></li>
+            <li><a>Creative Library</a></li>
+            <li><a>Reporting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Fab AI</h5>
+          <ul>
+            <li><a>Creative Generations</a></li>
+            <li><a>Video Analysis</a></li>
+            <li><a>Co Pilot</a></li>
+            <li><a>Anomaly Graph</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Solutions</h5>
+          <ul>
+            <li><a>For Agencies</a></li>
+            <li><a>For Affiliates</a></li>
+            <li><a>For Media Buyers</a></li>
+            <li><a>For Ecom Brands</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <ul>
+            <li><a>Blog</a></li>
+            <li><a>Case Studies</a></li>
+            <li><a>Knowledge Base</a></li>
+            <li><a>Compare</a></li>
+            <li><a>About</a></li>
+            <li><a>Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-news">
+        <h5>The Funnel Memo</h5>
+        <p>Weekly tactics for buyers who scale spend without scaling chaos. One email, every Tuesday.</p>
+        <div class="field">
+          <input placeholder="you@brand.com">
+          <button>Join</button>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E766C;text-transform:uppercase;margin-top:4px">No spam. Unsubscribe anytime.</div>
+      </div>
+    </div>
+
+    <!-- BIG STATEMENT (refined, not shouting) -->
+    <div class="footer-statement" style="position:relative">
+      <div class="tag">Start today — it's free</div>
+      <h2>Automate your ads. Scale what <em>actually</em> works.</h2>
+      <div class="cta-row">
+        <a class="btn">Book a demo <span class="arr">›</span></a>
+        <a class="btn dark">Try Fab AI free <span class="arr">›</span></a>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E766C;letter-spacing:.08em;text-transform:uppercase;margin-left:8px">14 day trial · no card</span>
+      </div>
+      <div class="annot right" style="top:24px;right:0">
+        <div class="num">6</div>
+        <div class="txt">Big statement refined. Mixed weight type, italic accent. Lime touch, not blanket fill.</div>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <div>© 2026 FabFunnel Labs Inc.</div>
+      <div class="links">
+        <a>Privacy</a>
+        <a>Terms</a>
+        <a>Security</a>
+        <a>Status</a>
+        <a>Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- ============================================================
+     SCREEN 2 — BLOG POST DETAIL
+     ============================================================ -->
+<section class="screen" id="screen-detail" data-screen-label="02 Detail">
+  <div class="size-tag">Screen 02 · 1440 × auto</div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="logo"><span class="logo-mark"></span><b>FAB</b><span>FUNNEL</span></a>
+    <div class="nav-links">
+      <a>Platforms</a><a>Solutions</a><a>Features</a><a>Fab AI</a>
+      <a style="color:var(--green);font-weight:600;border-bottom:2px solid var(--lime);padding-bottom:2px">Resources</a>
+      <a>Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn">Book a demo <span class="arr">›</span></a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="crumb" style="padding-top:24px">
+    <a>Home</a><span class="sep">/</span><a>Resources</a><span class="sep">/</span><a>Blog</a><span class="sep">/</span>
+    <span class="pill" style="margin-left:4px">Performance Marketing</span>
+  </div>
+
+  <!-- POST WRAP -->
+  <div class="post-wrap">
+
+    <!-- TOC LEFT -->
+    <aside class="toc" style="position:relative">
+      <div class="read-progress-label">Reading · 3 of 8 min</div>
+      <div class="read-progress"></div>
+      <h5>On this page</h5>
+      <ol>
+        <li><a><span class="n">01</span>The seven figure ceiling, defined</a></li>
+        <li class="is-active"><a><span class="n">02</span>Why creative is your real bottleneck</a></li>
+        <li><a><span class="n">03</span>The pipeline model: brief, ship, learn</a></li>
+        <li><a><span class="n">04</span>Reading the anomaly graph</a></li>
+        <li><a><span class="n">05</span>Automating the kill decision</a></li>
+        <li><a><span class="n">06</span>The 30 day rebuild plan</a></li>
+        <li><a><span class="n">07</span>What we got wrong twice</a></li>
+        <li><a><span class="n">08</span>FAQs and templates</a></li>
+      </ol>
+      <div class="annot right" style="top:54px;left:-44px">
+        <div class="num">1</div>
+        <div class="txt">Sticky TOC with live read progress bar. Active section highlighted in lime.</div>
+      </div>
+    </aside>
+
+    <!-- ARTICLE -->
+    <article style="position:relative">
+      <div class="post-head">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">
+          <span class="pill">Performance Marketing</span>
+          <span class="pill ghost">Long read</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)">April 12, 2026 · 8 min read</span>
+        </div>
+        <h1>The 2026 playbook for scaling Meta past <span class="hl">seven figures</span> without burning <em>creative</em>.</h1>
+
+        <div class="post-meta">
+          <div class="author-chip">
+            <div class="avatar">MO</div>
+            <div>
+              <div class="nm">Maya Okafor</div>
+              <div class="role">Head of Growth · FabFunnel</div>
+            </div>
+          </div>
+          <span class="sep"></span>
+          <span>Published April 12, 2026</span>
+          <span class="sep"></span>
+          <span>8 min read</span>
+          <span class="sep"></span>
+          <span>2,408 reads</span>
+
+          <div class="share">
+            <a class="ic" title="X">𝕏</a>
+            <a class="ic" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-1 6h2v10H4V10Zm5 0h2v1.5c.6-1 1.7-1.7 3.2-1.7C16 9.8 17 11 17 13.4V20h-2v-6c0-1.3-.5-2.1-1.7-2.1-1 0-1.5.7-1.7 1.4V20H9.5V10Z"/></svg></a>
+            <a class="ic" title="Copy link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></a>
+            <a class="ic" title="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-hero">
+        <span class="ph-label">Hero image · 1080×472 · article header</span>
+      </div>
+
+      <div class="post-body">
+
+        <p><span class="drop">M</span>ost accounts that hit a million dollars in monthly Meta spend stall in the same place. The diagnostic looks identical every time. CPMs drift up, frequencies climb, fresh creatives stop printing the way they used to. Teams blame the algorithm. The algorithm is fine. The team has run out of ideas.</p>
+
+        <p>This is not a creative problem. It is a pipeline problem. The brands that break through stop treating creative as a deliverable that ships weekly and start treating it as a manufacturing line with throughput, defect rates, and a kill switch. That is what this playbook is about.</p>
+
+        <h2 id="s1"><span class="n">01</span>The seven figure ceiling, defined</h2>
+        <p>The ceiling is not a number. It is the point at which your existing creative library can no longer absorb new spend without compounding fatigue. For most accounts that happens somewhere between $300k and $1.2M monthly, depending on category and how aggressive your refresh cadence is.</p>
+
+        <ul>
+          <li>Frequency above 3.2 on warm audiences within 72 hours of a budget bump.</li>
+          <li>CPM creep of more than 18% week over week with no audience change.</li>
+          <li>New creative ship rate dropping below 12 net new variants per week.</li>
+        </ul>
+
+        <div class="callout">
+          <div class="badge">★</div>
+          <div>
+            <h4>Rule of thumb</h4>
+            <p>If your top 3 creatives are responsible for more than 60% of weekly spend, you are not scaling. You are concentrating risk. Diversify before the algorithm forces you to.</p>
+          </div>
+        </div>
+
+        <h2 id="s2"><span class="n">02</span>Why creative is your real bottleneck</h2>
+        <p>Every media buyer eventually figures out targeting. The leverage today is on the supply side: how fast you can ideate, ship, measure, and kill. The brands that win this decade will be the ones who industrialize that loop.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="n">3.8×</div>
+            <div class="lbl">More variants shipped</div>
+            <div class="desc">Top quartile teams ship roughly 3.8× more creative variants per week than the median.</div>
+          </div>
+          <div class="stat">
+            <div class="n">38<em>%</em></div>
+            <div class="lbl">CAC reduction</div>
+            <div class="desc">Average CAC reduction we observed across 412 brands using bulk launch plus automated kill rules.</div>
+          </div>
+          <div class="stat">
+            <div class="n">11<em>d</em></div>
+            <div class="lbl">Median time to scale</div>
+            <div class="desc">From a winning variant identification to 5× budget allocation, automated.</div>
+          </div>
+        </div>
+
+        <h3>The two metrics that actually matter</h3>
+        <p>Ignore creative testing rate as a headline. It is an input, not an outcome. What you want to watch instead is what we call learning rate, defined as the number of statistically meaningful variant comparisons your account produces per week. A team shipping 40 creatives a week with no win signal is producing a learning rate of zero.</p>
+
+        <figure class="inline-img">
+          <div class="ph"><span class="ph-label">Diagram · learning rate funnel · 16:9</span></div>
+          <figcaption>Fig. 1 — How learning rate degrades as variant volume climbs without a kill protocol.</figcaption>
+        </figure>
+
+        <blockquote class="pullquote">
+          A team shipping forty creatives a week with no win signal is producing a learning rate of zero. Velocity without a feedback loop is just noise dressed up as effort.
+          <cite>— Maya Okafor, Head of Growth, FabFunnel</cite>
+        </blockquote>
+
+        <!-- INLINE CTA -->
+        <div class="inline-cta" style="position:relative">
+          <div>
+            <h4>See your learning rate <em>live</em></h4>
+            <p>Connect your Meta account and Fab AI will benchmark your variant velocity, learning rate, and creative concentration against 412 brands in your category. Takes 90 seconds.</p>
+          </div>
+          <div class="btns">
+            <a class="btn">Try Fab AI free <span class="arr">›</span></a>
+            <a class="btn dark">Book a demo <span class="arr">›</span></a>
+          </div>
+          <div class="annot" style="bottom:-44px;left:24px">
+            <div class="num">3</div>
+            <div class="txt">Mid article CTA. Same module reused at 40% and 80% scroll, alternating ink and green variants.</div>
+          </div>
+        </div>
+
+        <h2 id="s3"><span class="n">03</span>The pipeline model: brief, ship, learn</h2>
+        <p>Treat your creative team like a kitchen, not a studio. Standardize the brief. Constrain the variables. Ship daily. The point is not to make every variant beautiful. The point is to learn what your audience actually wants before your competitor does.</p>
+
+        <p>The accounts we audit that successfully cross the seven figure mark all share three operational properties. They run a single source brief template that engineering, creative, and media all read from. They have a written kill protocol that fires automatically below threshold. And they hold a 20 minute Monday review where last week's losers are dissected harder than the winners.</p>
+
+        <h3>The brief template</h3>
+        <p>One page. Four fields. Hook, promise, proof, ask. If a brief takes longer than ten minutes to write, the angle is not sharp enough yet. Send it back.</p>
+
+        <figure class="inline-img">
+          <div class="ph"><span class="ph-label">Screenshot · FabFunnel brief template · 16:9</span></div>
+          <figcaption>Fig. 2 — Default brief template inside FabFunnel. Editable, versioned, and linked to live performance.</figcaption>
+        </figure>
+
+      </div>
+    </article>
+
+    <!-- RIGHT ASIDE -->
+    <aside class="post-aside" style="position:relative">
+      <div class="meta-card">
+        <span>Published</span><b>April 12, 2026</b>
+        <hr>
+        <span>Updated</span><b>April 14, 2026</b>
+        <hr>
+        <span>Read time</span><b>8 minutes</b>
+        <hr>
+        <span>Filed under</span><b>Performance Marketing</b>
+        <hr>
+        <span>Reviewed by</span><b>Fab AI Editorial</b>
+      </div>
+      <div class="share-stack">
+        <span class="lbl">Share</span>
+        <a class="ic">𝕏</a>
+        <a class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-1 6h2v10H4V10Zm5 0h2v1.5c.6-1 1.7-1.7 3.2-1.7C16 9.8 17 11 17 13.4V20h-2v-6c0-1.3-.5-2.1-1.7-2.1-1 0-1.5.7-1.7 1.4V20H9.5V10Z"/></svg></a>
+        <a class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></a>
+        <a class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4z"/></svg></a>
+      </div>
+      <div class="annot right" style="top:40px;right:-30px">
+        <div class="num">2</div>
+        <div class="txt">Vertical share rail. Floats with scroll, collapses on tablet.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- AUTHOR BIO -->
+  <div class="author-bio">
+    <div class="avatar-lg">MO</div>
+    <div>
+      <div class="tag">Written by</div>
+      <h3>Maya Okafor</h3>
+      <p>Head of Growth at FabFunnel. Previously scaled Meta and TikTok spend for two nine figure DTC brands. Writes weekly on creative pipelines, attribution, and what AI is and is not good for in performance marketing.</p>
+      <div class="links">
+        <a class="btn sm ghost" style="box-shadow:none;border-color:var(--line)">More from Maya ›</a>
+        <a class="btn sm ghost" style="box-shadow:none;border-color:var(--line)">Follow on X</a>
+        <a class="btn sm ghost" style="box-shadow:none;border-color:var(--line)">LinkedIn</a>
+      </div>
+    </div>
+    <div style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">
+      <div>14 articles</div>
+      <div style="margin-top:4px">Since 2024</div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="related" style="position:relative">
+    <h3><span class="n">↳ Related</span> Keep reading</h3>
+    <div class="sub">Three more from the Performance Marketing track.</div>
+    <div class="related-grid">
+      <article class="card">
+        <div class="thumb"><span class="pill">Performance</span><span class="ph-label">16:10</span></div>
+        <div class="body">
+          <h3>Why your CPA spiked overnight and the one signal that called it three days early.</h3>
+          <p class="excerpt">A diagnostic walkthrough using FabFunnel's anomaly graph on a real Shopify brand.</p>
+          <div class="meta-row"><span>April 10 · 2026</span><span class="read">6 min ›</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><span class="pill" style="background:#fff">Creative</span><span class="ph-label">16:10</span></div>
+        <div class="body">
+          <h3>Creative testing rates are a vanity metric. Here is what to measure instead.</h3>
+          <p class="excerpt">Velocity without a learning loop is just noise. A new framework, with templates.</p>
+          <div class="meta-row"><span>April 9 · 2026</span><span class="read">7 min ›</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><span class="pill">AI</span><span class="ph-label">16:10</span></div>
+        <div class="body">
+          <h3>We let Fab AI run a $40k weekly budget for 30 days. The receipts.</h3>
+          <p class="excerpt">Full transparency on what the co pilot got right and where a human still ships better calls.</p>
+          <div class="meta-row"><span>April 7 · 2026</span><span class="read">11 min ›</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="annot right" style="top:0;right:0">
+      <div class="num">4</div>
+      <div class="txt">Same card pattern as listing. Pulls from same category as current post.</div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER BEFORE FOOTER -->
+  <div class="news-banner" style="position:relative">
+    <div>
+      <div class="tag" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:10px"><span style="width:24px;height:1px;background:var(--green);display:inline-block"></span>The Funnel Memo</div>
+      <h3>One email a week. The chart, the tactic, the <em>kill list</em>.</h3>
+      <p>The same brief our growth team reads every Tuesday morning. Performance teardowns, creative breakdowns, and one chart that changes how you think about spend.</p>
+    </div>
+    <div class="form">
+      <div class="field">
+        <input placeholder="you@brand.com">
+        <button>Subscribe</button>
+      </div>
+      <div class="fine">12,400 buyers · no spam · unsubscribe anytime</div>
+    </div>
+    <div class="annot" style="top:-32px;left:24px">
+      <div class="num">5</div>
+      <div class="txt">Pre footer newsletter. Larger treatment than rail variant; final conversion surface before user leaves.</div>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER (shared) ====== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="brand-block">
+        <a class="logo" style="color:#fff"><span class="logo-mark"></span><b>FAB</b><span>FUNNEL</span></a>
+        <p>The AI performance layer for media buyers, ecom brands, and affiliates. Launch faster. Kill losers sooner. Scale what works.</p>
+        <div class="socials">
+          <a class="soc" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2 12l6 2 2 6 4-4 6 5 1.5-16.5Z"/></svg></a>
+          <a class="soc" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="9" r="1.5" fill="#0A0F0A"/><rect x="7" y="11" width="2" height="7" fill="#0A0F0A"/><path fill="#0A0F0A" d="M11 11h2v1c.5-.7 1.4-1.2 2.5-1.2 2 0 2.5 1.3 2.5 3.2V18h-2v-3.6c0-.9-.3-1.4-1.1-1.4-.9 0-1.4.6-1.4 1.4V18h-2.5z"/></svg></a>
+          <a class="soc" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+          <a class="soc" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="20" height="12" rx="3"/><path fill="#0A0F0A" d="M10 9.5v5l4.5-2.5z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h5>Product</h5>
+          <ul>
+            <li><a>Meta Ads Automation</a></li>
+            <li><a>TikTok Ads Automation</a></li>
+            <li><a>NewsBreak</a></li>
+            <li><a>Bulk Launch</a></li>
+            <li><a>Creative Library</a></li>
+            <li><a>Reporting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Fab AI</h5>
+          <ul>
+            <li><a>Creative Generations</a></li>
+            <li><a>Video Analysis</a></li>
+            <li><a>Co Pilot</a></li>
+            <li><a>Anomaly Graph</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Solutions</h5>
+          <ul>
+            <li><a>For Agencies</a></li>
+            <li><a>For Affiliates</a></li>
+            <li><a>For Media Buyers</a></li>
+            <li><a>For Ecom Brands</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <ul>
+            <li><a>Blog</a></li>
+            <li><a>Case Studies</a></li>
+            <li><a>Knowledge Base</a></li>
+            <li><a>Compare</a></li>
+            <li><a>About</a></li>
+            <li><a>Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-news">
+        <h5>The Funnel Memo</h5>
+        <p>Weekly tactics for buyers who scale spend without scaling chaos. One email, every Tuesday.</p>
+        <div class="field">
+          <input placeholder="you@brand.com">
+          <button>Join</button>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E766C;text-transform:uppercase;margin-top:4px">No spam. Unsubscribe anytime.</div>
+      </div>
+    </div>
+
+    <div class="footer-statement">
+      <div class="tag">Start today — it's free</div>
+      <h2>Automate your ads. Scale what <em>actually</em> works.</h2>
+      <div class="cta-row">
+        <a class="btn">Book a demo <span class="arr">›</span></a>
+        <a class="btn dark">Try Fab AI free <span class="arr">›</span></a>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E766C;letter-spacing:.08em;text-transform:uppercase;margin-left:8px">14 day trial · no card</span>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <div>© 2026 FabFunnel Labs Inc.</div>
+      <div class="links">
+        <a>Privacy</a>
+        <a>Terms</a>
+        <a>Security</a>
+        <a>Status</a>
+        <a>Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</section>
+
+</div><!-- /stage -->
+
+<script>
+  // tab switch
+  const tabs = document.querySelectorAll('.tabs button');
+  const listing = document.getElementById('screen-listing');
+  const detail = document.getElementById('screen-detail');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    const s = b.dataset.screen;
+    listing.classList.toggle('hidden', s === 'detail');
+    detail.classList.toggle('hidden', s === 'listing');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }));
+  // default: show only listing
+  detail.classList.add('hidden');
+
+  // annotation toggle
+  document.getElementById('annotToggle').addEventListener('change', (e) => {
+    document.body.classList.toggle('no-annot', !e.target.checked);
+  });
+
+  // filter chip simulation
+  document.querySelectorAll('.filter-row .chip').forEach(c => {
+    c.addEventListener('click', () => {
+      c.parentElement.querySelectorAll('.chip').forEach(x => x.classList.remove('is-active'));
+      c.classList.add('is-active');
+    });
+  });
+</script>
+</body>
+</html>
